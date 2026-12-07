@@ -117,7 +117,8 @@ def performance():
         mb.net.run(200.0)
         el = time.perf_counter() - t0
         res.append({"batch": B, "neurons_per_replicate": int(sum(p.n for p in mb.net.populations.values())),
-                    "synapses_per_replicate": int(sum(p.n_syn for p in mb.net.projections)),
+                    "connections_per_replicate": int(sum(p.n_syn for p in mb.net.projections)),
+                    "em_synapses_per_replicate": int(sum(p.meta.get("n_synapses_total", 0) for p in mb.net.projections)),
                     "wall_s_per_sim_s": el / 0.2, "replicate_sim_s_per_wall_s": B * 0.2 / el})
     return res
 
@@ -241,8 +242,8 @@ def run(root=None, with_brian2: bool = True) -> RunRecord:
     ax.set_xlabel("replicates simulated in parallel")
     ax.set_ylabel("simulated seconds per wall-clock second")
     ax.set_title("V6  Throughput, connectome mushroom body")
-    style.subtitle(ax, f"{perf[0]['neurons_per_replicate']} neurons, {perf[0]['synapses_per_replicate']:,} "
-                       f"synapses per replicate; 2 CPU cores")
+    style.subtitle(ax, f"{perf[0]['neurons_per_replicate']:,} neurons, {perf[0]['connections_per_replicate']:,} "
+                       f"connections ({perf[0]['em_synapses_per_replicate']:,} EM synapses); 2 CPU cores")
     fig.tight_layout(h_pad=2.5, w_pad=2.0)
     rec.save_figure(fig, "stage0_validation")
     plt.close(fig)

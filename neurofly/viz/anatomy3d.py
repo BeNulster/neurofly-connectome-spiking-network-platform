@@ -26,7 +26,7 @@ html,body{margin:0;background:var(--plane);color:var(--ink);font-family:system-u
 h1{font-size:18px;margin:4px 0 2px}
 .sub{color:var(--ink2);font-size:13px;margin-bottom:10px;line-height:1.4}
 .card{background:var(--surface);border-radius:12px;border:1px solid rgba(127,127,127,.18);overflow:hidden}
-canvas{display:block;width:100%;height:min(70vh,620px);touch-action:none;cursor:grab;background:var(--surface)}
+canvas{display:block;width:100%;height:min(62vh,560px);touch-action:none;cursor:grab;background:var(--surface)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--grid);font-size:13px}
 button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid rgba(127,127,127,.35);background:var(--surface);color:var(--ink);cursor:pointer}
 input[type=range]{flex:1;min-width:140px}
@@ -51,14 +51,16 @@ const on = D.pops.map(() => true);
 const spikesByBin = Array.from({length: nb}, () => []);
 for (let k = 0; k < D.sb.length; k++) spikesByBin[D.sb[k]].push(D.sn[k]);
 const glow = new Float32Array(N);
-// centre and scale
-let cx=0,cy=0,cz=0; for(let i=0;i<N;i++){cx+=D.x[i];cy+=D.y[i];cz+=D.z[i];} cx/=N;cy/=N;cz/=N;
-let R=0; for(let i=0;i<N;i++){R=Math.max(R,Math.hypot(D.x[i]-cx,D.y[i]-cy,D.z[i]-cz));}
+// centre on the median and scale to the 95th-percentile radius (a few far-away somata may leave the frame)
+const med = a => { const s = Float64Array.from(a).sort(); return s[Math.floor(s.length/2)]; };
+const cx = med(D.x), cy = med(D.y), cz = med(D.z);
+const dist = Float64Array.from({length: N}, (_, i) => Math.hypot(D.x[i]-cx, D.y[i]-cy, D.z[i]-cz)).sort();
+const R = dist[Math.floor(0.95*(N-1))];
 const slider = document.getElementById('t'); slider.max = nb - 1;
 function resize(){const r = cv.getBoundingClientRect(); cv.width = r.width*devicePixelRatio; cv.height = r.height*devicePixelRatio;}
 window.addEventListener('resize', ()=>{resize(); draw();}); resize();
 function draw(){
-  const w = cv.width, h = cv.height, s = Math.min(w,h)/(2.3*R)*zoom;
+  const w = cv.width, h = cv.height, s = Math.min(w,h)/(2.2*R)*zoom;
   const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   ctx.clearRect(0,0,w,h);
   const order = [];

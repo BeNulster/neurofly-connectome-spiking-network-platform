@@ -42,3 +42,18 @@ def test_retina_features_nonnegative():
     gen = DotArrayGenerator(size=32)
     f = r.features(gen.make(3, "constant_dot", np.random.default_rng(0)).image)
     assert f.shape == (128,) and np.all(f >= 0) and f.sum() > 0
+
+
+def test_numerosity_sets_and_confound_audit():
+    from neurofly.numeracy.stimuli import build_sets, confound_report
+    sets = build_sets(per_number=10, seed=3)
+    rep = confound_report(sets)
+    assert rep["constant_dot"]["total_area"] > 0.95
+    assert abs(rep["constant_area"]["total_area"]) < 0.3
+
+
+def test_glyph_set_split():
+    from neurofly.symbols.stimuli import build_glyph_set
+    d = build_glyph_set(per_glyph=10, seed=0)
+    assert d["images"].shape[0] == 80 and set(d["split"]) == {"train", "test"}
+    assert len(d["names"]) == 8

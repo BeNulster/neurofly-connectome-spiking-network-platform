@@ -55,6 +55,10 @@ REFERENCES = {
                       "Drosophila melanogaster. J Comp Physiol A 157:263-277.",
     "Bengochea2023": "Bengochea M et al. (2023) Numerical discrimination in Drosophila melanogaster. "
                      "Cell Rep 42:112772. doi:10.1016/j.celrep.2023.112772",
+    "Howard2019": "Howard SR, Avarguès-Weber A, Garcia JE, Greentree AD, Dyer AG (2019) Numerical cognition in "
+                  "honeybees enables addition and subtraction. Sci Adv 5:eaav0961. doi:10.1126/sciadv.aav0961",
+    "GebuisReynvoet2011": "Gebuis T, Reynvoet B (2011) Generating nonsymbolic number stimuli. "
+                          "Behav Res Methods 43:981-986.",
     "BiPoo1998": "Bi GQ, Poo MM (1998) Synaptic modifications in cultured hippocampal neurons. J Neurosci 18:10464.",
     "Song2000": "Song S, Miller KD, Abbott LF (2000) Competitive Hebbian learning through spike-timing-dependent "
                 "synaptic plasticity. Nat Neurosci 3:919-926.",
