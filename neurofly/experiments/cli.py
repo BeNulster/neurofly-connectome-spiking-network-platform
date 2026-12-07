@@ -31,9 +31,16 @@ def main(argv=None):
         print(stage0_validation.run(with_brian2=not a.no_brian2).dir)
     elif a.cmd == "calibrate":
         from ..memory.calibration import calibrate, default_calibration_path
-        cal = calibrate()
+        from ..storage import RunRecord
+        rec = RunRecord("calibration", {"target_kc_fraction": 0.075, "target_mbon_hz": 30.0, "pn_max_hz": 150.0,
+                                        "readout_mbons": ["MBON11", "MBON16", "MBON17"], "n_odors": 24,
+                                        "seed": 12345, "outer_iterations": 3})
+        cal = calibrate(out=rec.log)
         cal.save(default_calibration_path())
+        rec.save_json("metrics.json", cal.__dict__)
+        rec.finalize()
         print(json.dumps(cal.__dict__, indent=2, default=str))
+        print(rec.dir)
     elif a.cmd == "stage1":
         from . import stage1
         print(stage1.run(quick=a.quick).dir)

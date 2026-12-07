@@ -7,7 +7,8 @@ import pytest
 from neurofly.biodata.flywire import MBConnectome, default_dataset_path
 from neurofly.biodata.mushroom_body import MBConfig, MushroomBody
 from neurofly.core import SpikeCounter
-from neurofly.memory.calibration import MBCalibration, default_calibration_path
+from neurofly.memory.calibration import (MBCalibration, default_calibration_path, olfactory_kc_mask,
+                                         visual_kc_mask)
 from neurofly.sensory import OdorSpace
 
 
@@ -78,7 +79,24 @@ def test_calibrated_circuit_reproduces_its_calibration(cx):
     kc_c.reset()
     mb.net.run(300.0)
     kt = mb.tables["KC"].cell_type
-    olf = kt.str.startswith(("KCg-m", "KCab", "KCapbp", "KCa'b'")).values
+    olf = olfactory_kc_mask(kt)
     frac = (kc_c.counts[:, olf] > 0).mean()
     assert frac == pytest.approx(cal.achieved_kc_fraction, abs=1e-12)
     assert 0.05 <= frac <= 0.10
+
+
+def test_olfactory_kc_definition_excludes_visual_kcs(cx):
+    """v0.1 bug: a prefix match on 'KCab' also captured the 61 visual KCab-p cells."""
+    kc = cx.population("KC")
+    olf = olfactory_kc_mask(kc.cell_type)
+    vis = visual_kc_mask(kc.cell_type)
+    assert not np.any(olf & vis)
+    assert int((kc.cell_type == "KCab-p").sum()) == 61 and not olf[(kc.cell_type == "KCab-p").values].any()
+    expected = kc.cell_type.isin(["KCg-m", "KCab"]) | kc.cell_type.str.startswith(("KCapbp", "KCa'b'"))
+    assert np.array_equal(olf, expected.values)
+    assert olf.sum() == 1120 + 799 + 174 + 160 + 132 + 1
+    # visual KCs receive an order of magnitude fewer PN synapses than olfactory KCs
+    pn = cx.population("PN")
+    _, j, ns, _ = cx.edges_between(pn, kc)
+    per_kc = np.bincount(j, weights=ns, minlength=len(kc))
+    assert per_kc[vis].mean() < 0.1 * per_kc[olf].mean()

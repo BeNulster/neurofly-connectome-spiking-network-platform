@@ -34,6 +34,18 @@ def _rows(n_cond: int, n_rep: int, cond: int) -> np.ndarray:
     return m
 
 
+def reciprocal_swap_mask(n_pairs: int, reciprocal: bool) -> np.ndarray:
+    """Which odor pairs have their roles swapped in a reciprocal design (every second pair).
+
+    Alternation (rather than "second half") keeps the design balanced within any prefix of
+    pairs, so chunked runs stay balanced too.
+    """
+    m = np.zeros(n_pairs, bool)
+    if reciprocal:
+        m[1::2] = True
+    return m
+
+
 def _tile(x: np.ndarray, n_cond: int) -> np.ndarray:
     """Repeat per-replicate odors (n_rep, n_types) for every condition block."""
     return np.tile(x, (n_cond, 1))
@@ -55,6 +67,7 @@ class E1Config:
     readout: tuple = ("MBON11",)
     conditions: tuple = ("paired", "backward", "unpaired", "odor_only", "no_plasticity")
     seed: int = 2026
+    reciprocal: bool = False      # if True, every second odor pair swaps the CS+ / CS- roles
 
 
 def run_e1(c: E1Config = E1Config(), log=print) -> dict:
@@ -64,11 +77,17 @@ def run_e1(c: E1Config = E1Config(), log=print) -> dict:
     tr = TrialRunner(mb)
     rng = np.random.default_rng(c.seed)
     space = OdorSpace(mb.n_pn_types)
-    csp_r, csm_r = space.random(rng, n_rep), space.random(rng, n_rep)
+    odor1, odor2 = space.random(rng, n_rep), space.random(rng, n_rep)
+    swapped = reciprocal_swap_mask(n_rep, c.reciprocal)
+    csp_r = np.where(swapped[:, None], odor2, odor1)
+    csm_r = np.where(swapped[:, None], odor1, odor2)
     csp, csm = _tile(csp_r, n_cond), _tile(csm_r, n_cond)
     zero = np.zeros_like(csp)
     cond_ix = {name: k for k, name in enumerate(c.conditions)}
-    mask = lambda *names: np.any([_rows(n_cond, n_rep, cond_ix[n]) for n in names if n in cond_ix], axis=0)
+
+    def mask(*names):  # replicate rows belonging to any of the named conditions (all False if none present)
+        rows = [_rows(n_cond, n_rep, cond_ix[n]) for n in names if n in cond_ix]
+        return np.any(rows, axis=0) if rows else np.zeros(B, bool)
     if "no_plasticity" in cond_ix:
         mb.rule.set_enabled(~_rows(n_cond, n_rep, cond_ix["no_plasticity"]))
     ro = mb.mbon_index(c.readout)
@@ -111,6 +130,8 @@ def run_e1(c: E1Config = E1Config(), log=print) -> dict:
             "pre_plus": pre_p, "pre_minus": pre_m, "post_plus": post_p, "post_minus": post_m,
             "rel_w_csplus_kcs": np.array(rel_w_active), "rel_w_other_kcs": np.array(rel_w_silent),
             "odor_cosine": np.array([cosine_similarity(a, b) for a, b in zip(csp_r, csm_r)]),
+            "swapped": np.tile(swapped, n_cond), "pair_id": np.tile(np.arange(n_rep), n_cond),
+            "odors_csplus": csp_r, "odors_csminus": csm_r,
             "learning_log": mb.net.learning_log, "provenance": mb.ledger.as_list(),
             "network_summary": mb.net.summary(), "wallclock_s": mb.net.wallclock}
 
@@ -154,6 +175,7 @@ class E2Config:
     dan_types: tuple = ("PPL101",)
     readout: tuple = ("MBON11",)
     seed: int = 7
+    reciprocal: bool = False      # if True, every second odor pair trains A'+ / A- instead of A+ / A'-
 
 
 def run_e2(c: E2Config = E2Config(), log=print) -> dict:
@@ -170,9 +192,13 @@ def run_e2(c: E2Config = E2Config(), log=print) -> dict:
     sim_idx = np.zeros(B, int)
     apl_idx = np.zeros(B, int)
     pairs = {}
+    swapped_pair = reciprocal_swap_mask(n_rep, c.reciprocal)
     for si, target in enumerate(c.similarities):
         for k in range(n_rep):
-            pairs[si, k] = space.similar_pair(rng, target)
+            a_, ap_ = space.similar_pair(rng, target)
+            pairs[si, k] = (ap_, a_) if swapped_pair[k] else (a_, ap_)
+    swapped = np.zeros(B, bool)
+    pair_id = np.zeros(B, int)
     for ai in range(n_a):
         for si in range(n_s):
             for k in range(n_rep):
@@ -180,6 +206,7 @@ def run_e2(c: E2Config = E2Config(), log=print) -> dict:
                 A[b], Ap[b] = pairs[si, k]
                 sim[b] = cosine_similarity(A[b], Ap[b])
                 sim_idx[b], apl_idx[b] = si, ai
+                swapped[b], pair_id[b] = swapped_pair[k], si * n_rep + k
     blocked = np.array([c.apl[a] == "blocked" for a in apl_idx])
     mb.proj["APL->KC"].set_gain(np.where(blocked, 0.0, 1.0))
     ro = mb.mbon_index(c.readout)
@@ -204,7 +231,7 @@ def run_e2(c: E2Config = E2Config(), log=print) -> dict:
     post_p, post_m = mbon_test()
     log(f"E2 done: KC fraction intact {kc_frac[~blocked].mean():.3f}, blocked {kc_frac[blocked].mean():.3f}")
     return {"config": c, "similarity": sim, "sim_idx": sim_idx, "apl_idx": apl_idx, "blocked": blocked,
-            "kc_fraction": kc_frac, "kc_corr": kc_corr, "kc_jaccard": jacc,
+            "swapped": swapped, "pair_id": pair_id, "odors_plus": A, "odors_minus": Ap, "kc_fraction": kc_frac, "kc_corr": kc_corr, "kc_jaccard": jacc,
             "pre_plus": pre_p, "pre_minus": pre_m, "post_plus": post_p, "post_minus": post_m,
             "provenance": mb.ledger.as_list(), "learning_log": mb.net.learning_log, "wallclock_s": mb.net.wallclock}
 
