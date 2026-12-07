@@ -80,6 +80,11 @@ Two caveats apply to E3.
 constant, familiarity decayed on that time scale. This is a check of the
 mechanism, not a finding about flies.
 
+**The pipeline is deterministic.** Stage 1 was run twice from scratch, at
+commits `119bcc5` and `46057ec`; the second change touched only plotting.
+`metrics.json` and every raw array were bit-identical. Both records are in
+`runs/` (`…181526Z…` and `…183357Z…`).
+
 ## What the results do not show
 
 * **No numerical, symbolic or "cognitive" ability has been tested yet.**
