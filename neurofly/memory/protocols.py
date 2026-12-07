@@ -24,6 +24,7 @@ class Segment:
     odor: Optional[np.ndarray] = None     # (B, n_types) activations, None = spontaneous
     dan_rates: Optional[np.ndarray] = None  # (B, n_DAN) Hz, None = silent
     record: bool = False
+    vpn_rates: Optional[np.ndarray] = None  # (B, n_VPN) Hz, None = baseline (only if the circuit has VPNs)
     label: str = ""
 
 
@@ -42,6 +43,8 @@ class TrialRunner:
         net.reset_dynamics()
         mb.set_odor(None)
         mb.dan.set_rates(0.0)
+        if getattr(mb, "vpn", None) is not None:
+            mb.set_vpn(None)
         net.run(self.settle_ms)
         kc = np.zeros((net.batch, mb.kc.n), dtype=np.int64)
         mbon = np.zeros((net.batch, mb.mbon.n), dtype=np.int64)
@@ -49,6 +52,10 @@ class TrialRunner:
         for seg in segments:
             mb.set_odor(seg.odor)
             mb.dan.set_rates(0.0 if seg.dan_rates is None else seg.dan_rates)
+            if getattr(mb, "vpn", None) is not None:
+                mb.set_vpn(seg.vpn_rates)
+            elif seg.vpn_rates is not None:
+                raise ValueError("segment has VPN rates but the circuit has no VPNs")
             self.kc_counter.reset()
             self.mbon_counter.reset()
             net.run(seg.duration)

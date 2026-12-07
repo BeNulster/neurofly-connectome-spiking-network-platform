@@ -65,6 +65,10 @@ class MBConfig:
     seed: int = 0
     calibration_note: str = ""
     pn_kc_shuffle_seed: Optional[int] = None  # degree-preserving shuffle of PN->KC partners (wiring control)
+    include_vpn: bool = False                 # visual projection neurons (Poisson) -> KC, from the connectome
+    scale_vpn_kc: float = 1.0                 # calibrated (Stage 2): visual KC response sparseness
+    vpn_baseline_hz: float = 5.0              # assumption (same as PN baseline)
+    vpn_max_hz: float = 150.0                 # assumption (same as PN peak)
 
 
 class MushroomBody:
@@ -101,6 +105,11 @@ class MushroomBody:
         self.apl = net.add(GradedPopulation("APL", 1, c.apl))
         self.mbon = net.add(LIFPopulation("MBON", len(mbon_tab), c.lif))
         self.dan = net.add(PoissonPopulation("DAN", len(dan_tab), rate=0.0))
+        self.vpn = None
+        if c.include_vpn:
+            vpn_tab = cx.population("VPN")
+            self.tables["VPN"] = vpn_tab
+            self.vpn = net.add(PoissonPopulation("VPN", len(vpn_tab), rate=c.vpn_baseline_hz))
         src = f"FlyWire 783 ({cx.provenance['sources']['connectivity']['repo']}); annotations " \
               f"{cx.provenance['sources']['annotations']['repo']}"
         L.add("Neuron identities and counts", "connectome", src,
@@ -155,14 +164,20 @@ class MushroomBody:
                  note="APL is GABAergic; graded transmission")
         add_proj("KC->MBON", self.kc, self.mbon, kc_tab, mbon_tab, c.scale_kc_mbon, sign_override=+1,
                  plastic=c.plastic, note="KCs are cholinergic (Barnstedt2016)")
+        if c.include_vpn:
+            add_proj("VPN->KC", self.vpn, self.kc, self.tables["VPN"], kc_tab, c.scale_vpn_kc,
+                     note="signs from the connectome transmitter prediction")
+            L.add("VPN population", "connectome", src,
+                  f"{len(self.tables['VPN'])} visual projection neurons presynaptic to these KCs (mainly onto "
+                  "KCg-d and KCab-p); Poisson sources driven by an artificial image front end")
         if c.include_kc_kc:
             add_proj("KC->KC", self.kc, self.kc, kc_tab, kc_tab, c.scale_kc_kc, sign_override=+1,
                      note="functional sign uncertain; included as excitatory by explicit choice")
         else:
             L.add("KC->KC axo-axonal synapses", "assumption", "Li2020",
                   "excluded (functional sign not established)")
-        L.add("Other inputs to KCs/MBONs (VPN, MBON->MBON, DAN->KC ionotropic, ...)", "assumption", "",
-              "not modelled in this circuit")
+        L.add("Other inputs to KCs/MBONs (" + ("" if c.include_vpn else "VPN, ") +
+              "MBON->MBON, DAN->KC ionotropic, ...)", "assumption", "", "not modelled in this circuit")
 
         # ---------------------------------------------- dopamine compartments
         di, mj, nsyn, _ = cx.edges_between(dan_tab, mbon_tab)
@@ -214,6 +229,20 @@ class MushroomBody:
         if a.ndim == 1:
             a = np.broadcast_to(a, (self.net.batch, a.size))
         self.pn.set_rates(self.encoder.rates(a))
+
+    def set_vpn(self, rates) -> None:
+        """VPN rates in Hz, (n_vpn,) or (batch, n_vpn); None = baseline."""
+        if self.vpn is None:
+            if rates is not None:
+                raise ValueError("this circuit was built without VPNs (MBConfig.include_vpn=False)")
+            return
+        if rates is None:
+            self.vpn.set_rates(self.cfg.vpn_baseline_hz)
+            return
+        r = np.asarray(rates, dtype=float)
+        if r.ndim == 1:
+            r = np.broadcast_to(r, (self.net.batch, r.size))
+        self.vpn.set_rates(r)
 
     def dan_index(self, cell_types: Sequence[str]) -> np.ndarray:
         t = self.tables["DAN"]

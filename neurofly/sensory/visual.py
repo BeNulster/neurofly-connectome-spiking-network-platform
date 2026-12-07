@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-__all__ = ["DotArray", "DotArrayGenerator", "GLYPHS", "render_glyph", "DoGRetina"]
+__all__ = ["DotArray", "DotArrayGenerator", "GLYPHS", "render_glyph", "DoGRetina", "RandomFeatureEncoder"]
 
 
 @dataclass
@@ -160,3 +160,44 @@ class DoGRetina:
     def features(self, image: np.ndarray) -> np.ndarray:
         resp = self.filters @ image.ravel()
         return np.concatenate([np.maximum(resp, 0), np.maximum(-resp, 0)])
+
+
+class RandomFeatureEncoder:
+    """Artificial mapping from image features to channel activations (VPNs or PN types).
+
+    Each of ``n_channels`` channels sums ``k`` distinct features chosen at random
+    (fixed seed): an *artificial* receptive field, since the real optic-lobe
+    pathway into the mushroom body is not modelled.  Activations are the drive
+    divided by the channel's 99th percentile over a normalisation image set
+    drawn from the training distribution (:meth:`fit`), times an optional
+    gain, clipped to [0, 1].  A channel whose p99 is 0 is never active.
+    """
+
+    def __init__(self, n_features: int, n_channels: int, k: int = 8, seed: int = 0):
+        if k > n_features:
+            raise ValueError("k must not exceed the number of features")
+        rng = np.random.default_rng(seed)
+        self.rf = np.array([rng.choice(n_features, k, replace=False) for _ in range(n_channels)])
+        self.n_features, self.n_channels, self.k, self.seed = n_features, n_channels, k, seed
+        self.p99 = None
+
+    def drive(self, features) -> np.ndarray:
+        f = np.asarray(features, float)
+        return f[..., self.rf].sum(axis=-1)
+
+    def fit(self, features) -> "RandomFeatureEncoder":
+        d = self.drive(np.asarray(features, float).reshape(-1, self.n_features))
+        self.p99 = np.percentile(d, 99, axis=0)
+        return self
+
+    def activation(self, features, gain: float = 1.0) -> np.ndarray:
+        if self.p99 is None:
+            raise RuntimeError("call fit() on a normalisation set first")
+        d = self.drive(features)
+        safe = np.where(self.p99 > 0, self.p99, 1.0)
+        a = np.where(self.p99 > 0, gain * d / safe, 0.0)
+        return np.clip(a, 0.0, 1.0)
+
+    def describe(self) -> dict:
+        return {"n_features": self.n_features, "n_channels": self.n_channels, "k": self.k, "seed": self.seed,
+                "normalisation": "per-channel 99th percentile of drive on the normalisation set"}

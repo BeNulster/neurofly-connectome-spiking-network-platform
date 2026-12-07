@@ -4,6 +4,7 @@
     neurofly calibrate           re-fit the two calibrated circuit quantities
     neurofly stage1 [--quick]    Stage 1 memory experiments
     neurofly phase2 r1|r2|grid|wiring   v0.2 replications (R1, R2) and exploratory checks
+    neurofly stage2 calibrate|run       Stage 2 numerosity pilot
     neurofly viewer OUT.html     interactive 3D anatomy + activity viewer
     neurofly runs                list run records
 """
@@ -26,6 +27,9 @@ def main(argv=None):
     p2 = sub.add_parser("phase2", help="R1/R2 confirmatory replications; exploratory grid/wiring control")
     p2.add_argument("what", choices=["r1", "r2", "grid", "wiring"])
     p2.add_argument("--workers", type=int, default=None)
+    s2 = sub.add_parser("stage2", help="numerosity pilot: calibrate | run")
+    s2.add_argument("what", choices=["calibrate", "run"])
+    s2.add_argument("--workers", type=int, default=None)
     vw = sub.add_parser("viewer")
     vw.add_argument("out")
     sub.add_parser("runs")
@@ -51,6 +55,9 @@ def main(argv=None):
     elif a.cmd == "phase2":
         from . import phase2
         phase2.main([a.what] + ([] if a.workers is None else ["--workers", str(a.workers)]))
+    elif a.cmd == "stage2":
+        from . import stage2
+        stage2.main([a.what] + ([] if a.workers is None else ["--workers", str(a.workers)]))
     elif a.cmd == "viewer":
         from .viewer import make_viewer
         print(make_viewer(a.out))
