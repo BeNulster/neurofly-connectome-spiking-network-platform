@@ -174,7 +174,7 @@ def run_stdp_pair(seed=3, n_in=60, duration=2000.0, dt=0.1, rate=15.0, delay=1.0
                   A_plus=0.05, A_minus=0.0525, tau=20.0, w_max=3.0):
     """STDP on input -> single LIF neuron synapses in both simulators; returns final weights."""
     rng = np.random.default_rng(seed)
-    t, i = grid_spike_trains(rng, n_in, rate, duration, dt)
+    spk_t, spk_i = grid_spike_trains(rng, n_in, rate, duration, dt)
     w_init = rng.uniform(0.3, 1.0, n_in) * w_max
 
     net = Network(dt=dt, seed=0)
@@ -184,7 +184,7 @@ def run_stdp_pair(seed=3, n_in=60, duration=2000.0, dt=0.1, rate=15.0, delay=1.0
     net.add(STDP(pr, A_plus=A_plus, A_minus=A_minus, tau_plus=tau, tau_minus=tau, w_max=w_max))
     mon = net.add(SpikeMonitor(post))
     net.build()
-    inp.set_spikes(t, i)
+    inp.set_spikes(spk_t, spk_i)
     net.run(duration, label="stdp")
     w_ours = pr.w[0][np.argsort(pr.pre_idx)].copy()
     post_steps_ours = mon.steps
@@ -201,7 +201,7 @@ def run_stdp_pair(seed=3, n_in=60, duration=2000.0, dt=0.1, rate=15.0, delay=1.0
         dg/dt = -g / tau : volt
         """, threshold="v > v_th", reset="v = v_rst", refractory=2.2 * ms, method="linear", namespace=ns)
     neu.v = -52 * mV
-    G = b2.SpikeGeneratorGroup(n_in, i, t * ms)
+    G = b2.SpikeGeneratorGroup(n_in, spk_i, spk_t * ms)
     S = b2.Synapses(G, neu, """
         w : volt
         dapre/dt = -apre/taupre : volt (event-driven)
