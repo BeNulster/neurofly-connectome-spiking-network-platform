@@ -1,0 +1,213 @@
+{
+  "calibration": {
+    "scale_vpn_kc": 1.016378314910953,
+    "pn_gain": 0.9177844576984727,
+    "target_fraction": 0.075,
+    "achieved_visual_kc_fraction": 0.07436204146730463,
+    "achieved_olfactory_kc_fraction_pathway_b": 0.07489871472478346,
+    "readout_median_hz_a": 86.66666666666667,
+    "readout_median_hz_b": 161.66666666666669,
+    "n_images": 24,
+    "seed": 82001
+  },
+  "readout_selection": {
+    "mbon_type": "MBON05",
+    "dan_types": [
+      "PAM08",
+      "PAM07"
+    ],
+    "dan_shares": {
+      "PAM08": 0.5743,
+      "PAM07": 0.3468,
+      "PAM12": 0.0312,
+      "PPL101": 0.0202,
+      "PAM05": 0.0128,
+      "PAM13": 0.0128,
+      "PAM15": 0.0018
+    },
+    "ranking": [
+      {
+        "type": "MBON05",
+        "kc_synapses": 10474.0,
+        "visual_kc_synapses": 921.0,
+        "vpn_kc_mbon_two_step": 46015.0
+      },
+      {
+        "type": "MBON09",
+        "kc_synapses": 14262.0,
+        "visual_kc_synapses": 733.0,
+        "vpn_kc_mbon_two_step": 38256.0
+      },
+      {
+        "type": "MBON27",
+        "kc_synapses": 1370.0,
+        "visual_kc_synapses": 856.0,
+        "vpn_kc_mbon_two_step": 36735.0
+      },
+      {
+        "type": "MBON11",
+        "kc_synapses": 9800.0,
+        "visual_kc_synapses": 596.0,
+        "vpn_kc_mbon_two_step": 23296.0
+      },
+      {
+        "type": "MBON32",
+        "kc_synapses": 1758.0,
+        "visual_kc_synapses": 169.0,
+        "vpn_kc_mbon_two_step": 9012.0
+      },
+      {
+        "type": "MBON01",
+        "kc_synapses": 2842.0,
+        "visual_kc_synapses": 174.0,
+        "vpn_kc_mbon_two_step": 8534.0
+      },
+      {
+        "type": "MBON07",
+        "kc_synapses": 11288.0,
+        "visual_kc_synapses": 923.0,
+        "vpn_kc_mbon_two_step": 6151.0
+      },
+      {
+        "type": "MBON30",
+        "kc_synapses": 2457.0,
+        "visual_kc_synapses": 23.0,
+        "vpn_kc_mbon_two_step": 5374.0
+      },
+      {
+        "type": "MBON35",
+        "kc_synapses": 486.0,
+        "visual_kc_synapses": 104.0,
+        "vpn_kc_mbon_two_step": 4969.0
+      },
+      {
+        "type": "MBON20",
+        "kc_synapses": 725.0,
+        "visual_kc_synapses": 101.0,
+        "vpn_kc_mbon_two_step": 4611.0
+      }
+    ],
+    "criterion": "max over MBON types of sum_k VPN->KC_k (signed synapses) x KC_k->MBON synapses",
+    "dan_criterion": "smallest set of DAN types supplying >= 80% of DAN->MBON synapses"
+  },
+  "t22_compartments": {
+    "criteria": {
+      "min_visual_kc_synapses": 300,
+      "min_dominant_dan_share": 0.5,
+      "distinct_dominant_dan": true
+    },
+    "candidates": [
+      {
+        "type": "MBON05",
+        "visual_kc_synapses": 921.0,
+        "two_step": 46015.0,
+        "top_dan": "PAM08",
+        "top_dan_share": 0.5743119266055046,
+        "suitable": true
+      },
+      {
+        "type": "MBON09",
+        "visual_kc_synapses": 733.0,
+        "two_step": 38256.0,
+        "top_dan": "PAM12",
+        "top_dan_share": 0.5431235431235432,
+        "suitable": true
+      },
+      {
+        "type": "MBON27",
+        "visual_kc_synapses": 856.0,
+        "two_step": 36735.0,
+        "top_dan": "PAM01",
+        "top_dan_share": 0.3877551020408163,
+        "suitable": false
+      },
+      {
+        "type": "MBON11",
+        "visual_kc_synapses": 596.0,
+        "two_step": 23296.0,
+        "top_dan": "PPL101",
+        "top_dan_share": 0.889795918367347,
+        "suitable": true
+      },
+      {
+        "type": "MBON32",
+        "visual_kc_synapses": 169.0,
+        "two_step": 9012.0,
+        "top_dan": "PPL103",
+        "top_dan_share": 0.8771929824561403,
+        "suitable": false
+      },
+      {
+        "type": "MBON01",
+        "visual_kc_synapses": 174.0,
+        "two_step": 8534.0,
+        "top_dan": "PAM01",
+        "top_dan_share": 0.785234899328859,
+        "suitable": false
+      },
+      {
+        "type": "MBON07",
+        "visual_kc_synapses": 923.0,
+        "two_step": 6151.0,
+        "top_dan": "PAM11",
+        "top_dan_share": 0.9560439560439561,
+        "suitable": true
+      },
+      {
+        "type": "MBON30",
+        "visual_kc_synapses": 23.0,
+        "two_step": 5374.0,
+        "top_dan": "PPL103",
+        "top_dan_share": 0.4583333333333333,
+        "suitable": false
+      },
+      {
+        "type": "MBON35",
+        "visual_kc_synapses": 104.0,
+        "two_step": 4969.0,
+        "top_dan": "PPL103",
+        "top_dan_share": 0.6229508196721312,
+        "suitable": false
+      },
+      {
+        "type": "MBON20",
+        "visual_kc_synapses": 101.0,
+        "two_step": 4611.0,
+        "top_dan": "PPL101",
+        "top_dan_share": 0.8,
+        "suitable": false
+      }
+    ],
+    "suitable": [
+      "MBON05",
+      "MBON09",
+      "MBON11",
+      "MBON07"
+    ],
+    "five_available": false
+  },
+  "frontend": {
+    "retina": {
+      "size": 32,
+      "grid": 8,
+      "sigma_c": 1.2,
+      "sigma_s": 3.0,
+      "features": 128
+    },
+    "vpn_encoder": {
+      "n_features": 128,
+      "n_channels": 140,
+      "k": 8,
+      "seed": 81002,
+      "normalisation": "per-channel 99th percentile of drive on the normalisation set"
+    },
+    "pn_encoder": {
+      "n_features": 128,
+      "n_channels": 84,
+      "k": 8,
+      "seed": 81003,
+      "normalisation": "per-channel 99th percentile of drive on the normalisation set"
+    },
+    "rate": "5.0 + (150.0 - 5.0) x activation Hz"
+  }
+}
