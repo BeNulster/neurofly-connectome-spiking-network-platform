@@ -10,15 +10,17 @@ from .style import AXIS, BLUE, GRID, INK, INK2, MUTED, plt
 
 
 def raster(ax, groups: Sequence[tuple[str, np.ndarray, np.ndarray, int]], t0: float = 0.0, t1: Optional[float] = None,
-           max_neurons: int = 400, rng: Optional[np.random.Generator] = None, title: str = ""):
+           max_neurons: int = 400, rng: Optional[np.random.Generator] = None, title: str = "",
+           min_rows: int = 24):
     """Spike raster for several populations stacked vertically.
 
     groups: (name, spike_times_ms, neuron_indices, population_size).  Large
     populations are subsampled (uniformly, without replacement) to
     ``max_neurons`` rows so the figure stays legible; the subsample is noted.
+    Small populations get at least ``min_rows`` of height and larger ticks.
     """
     rng = rng or np.random.default_rng(0)
-    offset = 0
+    offset = 0.0
     yticks, ylabels = [], []
     for name, t, i, n in groups:
         if n > max_neurons:
@@ -31,12 +33,18 @@ def raster(ax, groups: Sequence[tuple[str, np.ndarray, np.ndarray, int]], t0: fl
         else:
             n_show = n
             label = f"{name}\n(n={n})"
+        height = max(n_show, min_rows)
+        row = height / n_show
+        y = offset + (np.asarray(i) + 0.5) * row
+        small = n_show < 10
         color = style.POPULATION_COLORS.get(name, BLUE)
-        ax.scatter(t, i + offset, s=2.0, marker="|", color=color, linewidths=0.8, rasterized=True)
-        yticks.append(offset + n_show / 2)
+        ax.scatter(t, y, s=60 if small else 2.0, marker="|", color=color, linewidths=1.6 if small else 0.8,
+                   rasterized=True)
+        yticks.append(offset + height / 2)
         ylabels.append(label)
-        offset += n_show + max(4, n_show // 20)
-        ax.axhline(offset - max(2, n_show // 40), color=GRID, lw=0.8)
+        gap = max(6.0, height / 20)
+        offset += height + gap
+        ax.axhline(offset - gap / 2, color=GRID, lw=0.8)
     ax.set_yticks(yticks)
     ax.set_yticklabels(ylabels)
     ax.grid(False, axis="y")

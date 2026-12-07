@@ -325,7 +325,7 @@ def activity_demo(rec, seed: int = 1):
     d_ix = mb.dan_index(["PPL101"])
     dm = np.isin(mons["DAN"].i, d_ix)
     groups.append(("DAN", mons["DAN"].t[dm], np.searchsorted(d_ix, mons["DAN"].i[dm]), len(d_ix)))
-    raster(ax, groups, 0, 750, max_neurons=300)
+    raster(ax, groups, 0, 750, max_neurons=300, min_rows=55)
     ax.set_yticklabels([lab.replace("DAN\n(n=1)", "DAN\nPPL1-γ1pedc") for lab in
                         [t.get_text() for t in ax.get_yticklabels()]])
     ax.axvspan(100, 600, color=style.GRID, alpha=0.5, lw=0, zorder=0)
