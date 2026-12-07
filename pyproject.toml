@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurofly"
+version = "0.1.0"
+description = "Connectome-grounded spiking simulation of Drosophila circuits for learning, memory, numerical and symbolic experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT (code); see data/flywire_mb_right_783/LICENSE_DATA.md for data terms"}
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+connectome = ["pyarrow>=12"]          # only needed to rebuild the dataset from FlyWire tables
+validation = ["brian2>=2.5"]          # cross-validation of the engine against Brian2
+dev = ["pytest>=7", "brian2>=2.5", "pyarrow>=12"]
+
+[project.scripts]
+neurofly = "neurofly.experiments.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["neurofly*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: long-running tests (deselect with -m 'not slow')"]
