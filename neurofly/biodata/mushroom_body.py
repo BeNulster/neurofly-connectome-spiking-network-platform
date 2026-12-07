@@ -29,6 +29,7 @@ from ..sensory import RateEncoder
 from .flywire import MBConnectome, default_dataset_path
 from .parameters import LIF as LIF_PARAMS
 from .provenance import ProvenanceLedger
+from .shuffle import degree_preserving_shuffle
 
 __all__ = ["MBConfig", "MushroomBody"]
 
@@ -63,6 +64,7 @@ class MBConfig:
     batch: int = 1
     seed: int = 0
     calibration_note: str = ""
+    pn_kc_shuffle_seed: Optional[int] = None  # degree-preserving shuffle of PN->KC partners (wiring control)
 
 
 class MushroomBody:
@@ -112,8 +114,13 @@ class MushroomBody:
         self.proj = {}
 
         def add_proj(name, pre_pop, post_pop, pre_tab, post_tab, scale, sign_override=None, plastic=False,
-                     note="", post_gain=None):
+                     note="", post_gain=None, shuffle_seed=None):
             i, j, nsyn, sign = cx.edges_between(pre_tab, post_tab)
+            if shuffle_seed is not None:
+                i, j, nsyn, sign = degree_preserving_shuffle(i, j, nsyn, sign, len(pre_tab), shuffle_seed)
+                L.add(f"{name} partners shuffled (wiring control)", "artificial", "",
+                      f"degree-preserving shuffle, seed {shuffle_seed}: each postsynaptic neuron keeps its synapse "
+                      "counts; presynaptic partners redrawn uniformly without replacement")
             if sign_override is not None:
                 sign = np.full_like(sign, float(sign_override))
             w = nsyn * c.w_syn * scale * sign
@@ -135,7 +142,8 @@ class MushroomBody:
         for prefix, gain in c.kc_class_gain:
             kc_gain[kc_tab.cell_type.str.startswith(prefix).values] = gain
         self.kc_gain = kc_gain
-        add_proj("PN->KC", self.pn, self.kc, pn_tab, kc_tab, c.scale_pn_kc, post_gain=kc_gain)
+        add_proj("PN->KC", self.pn, self.kc, pn_tab, kc_tab, c.scale_pn_kc, post_gain=kc_gain,
+                 shuffle_seed=c.pn_kc_shuffle_seed)
         if c.kc_class_gain:
             L.add("KC-class-specific PN->KC gain", "calibrated", "assumption: comparable response sparseness across "
                   "KC classes", ", ".join(f"{p}: x{g:.3f}" for p, g in c.kc_class_gain) +

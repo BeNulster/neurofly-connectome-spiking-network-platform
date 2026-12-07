@@ -3,6 +3,7 @@
     neurofly validate            Stage 0: engine validation (needs brian2 for the cross-check)
     neurofly calibrate           re-fit the two calibrated circuit quantities
     neurofly stage1 [--quick]    Stage 1 memory experiments
+    neurofly phase2 r1|r2|grid|wiring   v0.2 replications (R1, R2) and exploratory checks
     neurofly viewer OUT.html     interactive 3D anatomy + activity viewer
     neurofly runs                list run records
 """
@@ -22,6 +23,9 @@ def main(argv=None):
     sub.add_parser("calibrate")
     s1 = sub.add_parser("stage1")
     s1.add_argument("--quick", action="store_true")
+    p2 = sub.add_parser("phase2", help="R1/R2 confirmatory replications; exploratory grid/wiring control")
+    p2.add_argument("what", choices=["r1", "r2", "grid", "wiring"])
+    p2.add_argument("--workers", type=int, default=None)
     vw = sub.add_parser("viewer")
     vw.add_argument("out")
     sub.add_parser("runs")
@@ -44,6 +48,9 @@ def main(argv=None):
     elif a.cmd == "stage1":
         from . import stage1
         print(stage1.run(quick=a.quick).dir)
+    elif a.cmd == "phase2":
+        from . import phase2
+        phase2.main([a.what] + ([] if a.workers is None else ["--workers", str(a.workers)]))
     elif a.cmd == "viewer":
         from .viewer import make_viewer
         print(make_viewer(a.out))

@@ -12,7 +12,7 @@ import numpy as np
 from scipy import stats as sps
 
 __all__ = ["bootstrap_ci", "sign_flip_test", "permutation_test", "holm", "cohens_dz", "hedges_g",
-           "binomial_test", "summarize", "roc_auc", "TestResult"]
+           "binomial_test", "summarize", "roc_auc", "TestResult", "ols_slope", "permutation_slope_test"]
 
 
 @dataclass
@@ -130,3 +130,26 @@ def two_sample(name: str, x, y, seed: int = 0) -> TestResult:
     diffs = [rng.choice(x, len(x)).mean() - rng.choice(y, len(y)).mean() for _ in range(5000)]
     return TestResult(name, float(x.mean() - y.mean()), permutation_test(x, y, seed=seed), hedges_g(x, y),
                       "Hedges' g", len(x) + len(y), float(np.quantile(diffs, 0.025)), float(np.quantile(diffs, 0.975)))
+
+
+def ols_slope(x, y) -> float:
+    """Least-squares slope of y on x (with intercept)."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    xc = x - x.mean()
+    return float(xc @ (y - y.mean()) / (xc @ xc))
+
+
+def permutation_slope_test(x, y, n_perm: int = 20000, seed: int = 0) -> tuple[float, float]:
+    """OLS slope of y on x and its two-sided permutation p-value (y permuted across units).
+
+    Returns ``(slope, p)`` with ``p = (#{|slope_perm| >= |slope_obs|} + 1) / (n_perm + 1)``.
+    """
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    xc = x - x.mean()
+    denom = xc @ xc
+    obs = float(xc @ (y - y.mean()) / denom)
+    rng = np.random.default_rng(seed)
+    perms = np.argsort(rng.random((n_perm, len(y))), axis=1)
+    null = (y[perms] - y.mean()) @ xc / denom
+    p = float((np.sum(np.abs(null) >= abs(obs) - 1e-12) + 1) / (n_perm + 1))
+    return obs, p

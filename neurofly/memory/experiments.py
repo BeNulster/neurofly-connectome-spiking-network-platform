@@ -68,12 +68,13 @@ class E1Config:
     conditions: tuple = ("paired", "backward", "unpaired", "odor_only", "no_plasticity")
     seed: int = 2026
     reciprocal: bool = False      # if True, every second odor pair swaps the CS+ / CS- roles
+    mb_overrides: tuple = ()      # ((MBConfig field, value), ...) e.g. plasticity parameters for robustness sweeps
 
 
 def run_e1(c: E1Config = E1Config(), log=print) -> dict:
     n_cond, n_rep = len(c.conditions), c.n_replicates
     B = n_cond * n_rep
-    mb = MushroomBody(calibrated_config(batch=B, seed=c.seed))
+    mb = MushroomBody(calibrated_config(batch=B, seed=c.seed, **dict(c.mb_overrides)))
     tr = TrialRunner(mb)
     rng = np.random.default_rng(c.seed)
     space = OdorSpace(mb.n_pn_types)
@@ -176,12 +177,13 @@ class E2Config:
     readout: tuple = ("MBON11",)
     seed: int = 7
     reciprocal: bool = False      # if True, every second odor pair trains A'+ / A- instead of A+ / A'-
+    mb_overrides: tuple = ()      # ((MBConfig field, value), ...) e.g. pn_kc_shuffle_seed for the wiring control
 
 
 def run_e2(c: E2Config = E2Config(), log=print) -> dict:
     n_s, n_a, n_rep = len(c.similarities), len(c.apl), c.n_replicates
     B = n_s * n_a * n_rep
-    mb = MushroomBody(calibrated_config(batch=B, seed=c.seed))
+    mb = MushroomBody(calibrated_config(batch=B, seed=c.seed, **dict(c.mb_overrides)))
     tr = TrialRunner(mb)
     rng = np.random.default_rng(c.seed)
     space = OdorSpace(mb.n_pn_types)

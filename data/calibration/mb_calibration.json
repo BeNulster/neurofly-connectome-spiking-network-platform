@@ -4,8 +4,8 @@
   "scale_kc_mbon": 6.171453665988086,
   "pn_max_hz": 150.0,
   "target_kc_fraction": 0.075,
-  "achieved_kc_fraction": 0.07304863097670618,
-  "achieved_kc_fraction_no_apl": 0.26093175316714345,
+  "achieved_kc_fraction": 0.07491617770326907,
+  "achieved_kc_fraction_no_apl": 0.2675852193350098,
   "achieved_fraction_by_class": {
     "KCab": 0.05866708385481852,
     "KCab-p": 0.0,

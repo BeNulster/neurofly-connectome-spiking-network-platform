@@ -1,0 +1,32 @@
+{
+  "apl_gain": 0.004869675251658631,
+  "apb_gain": 2.378414230005442,
+  "scale_kc_mbon": 6.171453665988086,
+  "pn_max_hz": 150.0,
+  "target_kc_fraction": 0.075,
+  "achieved_kc_fraction": 0.07491617770326907,
+  "achieved_kc_fraction_no_apl": 0.2675852193350098,
+  "achieved_fraction_by_class": {
+    "KCab": 0.05866708385481852,
+    "KCab-p": 0.0,
+    "KCapbp-ap1": 0.12531565656565657,
+    "KCapbp-ap2": 0.05364583333333333,
+    "KCapbp-m": 0.05555555555555555,
+    "KCg-d": 0.002815315315315315,
+    "KCg-m": 0.08649553571428571
+  },
+  "target_mbon_hz": 30.0,
+  "achieved_mbon_hz": 30.0,
+  "achieved_mbon_hz_by_type": {
+    "MBON11": 133.33333333333334,
+    "MBON16": 25.0,
+    "MBON17": 10.0
+  },
+  "readout_mbons": [
+    "MBON11",
+    "MBON16",
+    "MBON17"
+  ],
+  "n_odors": 24,
+  "seed": 12345
+}

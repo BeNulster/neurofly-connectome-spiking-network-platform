@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 from neurofly.analysis import stats
 
@@ -23,3 +24,15 @@ def test_holm_monotone_and_bounded():
 def test_roc_auc():
     assert stats.roc_auc([2, 3, 4], [0, 1]) == 1.0
     assert stats.roc_auc([1], [1]) == 0.5
+
+
+def test_permutation_slope_test_detects_trend_and_null():
+    from neurofly.analysis.stats import ols_slope, permutation_slope_test
+    rng = np.random.default_rng(0)
+    x = np.repeat([0.3, 0.6, 0.8, 0.9], 20)
+    y = 0.5 * x + rng.normal(0, 0.1, x.size)
+    s, p = permutation_slope_test(x, y, n_perm=2000)
+    assert s == pytest.approx(np.polyfit(x, y, 1)[0])
+    assert s == pytest.approx(ols_slope(x, y)) and p < 0.01
+    _, p0 = permutation_slope_test(x, rng.normal(0, 1, x.size), n_perm=2000)
+    assert p0 > 0.01

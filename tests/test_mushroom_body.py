@@ -100,3 +100,28 @@ def test_olfactory_kc_definition_excludes_visual_kcs(cx):
     _, j, ns, _ = cx.edges_between(pn, kc)
     per_kc = np.bincount(j, weights=ns, minlength=len(kc))
     assert per_kc[vis].mean() < 0.1 * per_kc[olf].mean()
+
+
+def test_degree_preserving_shuffle_of_pn_kc(cx):
+    from neurofly.biodata.shuffle import degree_preserving_shuffle
+    pn, kc = cx.population("PN"), cx.population("KC")
+    i, j, ns, sg = cx.edges_between(pn, kc)
+    i2, j2, ns2, sg2 = degree_preserving_shuffle(i, j, ns, sg, len(pn), seed=1)
+    assert np.array_equal(j2, j) and np.array_equal(ns2, ns)
+    # each KC keeps its multiset of synapse counts and gets no duplicate PN
+    import pandas as pd
+    d = pd.DataFrame({"pre": i2, "post": j2})
+    assert not d.duplicated().any()
+    # signs follow the (new) presynaptic PN
+    sign_of = dict(zip(i, sg))
+    assert all(sign_of.get(a, 1.0) == b for a, b in zip(i2, sg2))
+    assert (i2 != i).mean() > 0.9
+    again = degree_preserving_shuffle(i, j, ns, sg, len(pn), seed=1)
+    assert np.array_equal(again[0], i2)
+    # the circuit builder applies it and labels it artificial
+    mb = MushroomBody(MBConfig(batch=1, pn_kc_shuffle_seed=1), connectome=cx)
+    pr = mb.proj["PN->KC"]
+    per_kc_real = np.bincount(j, weights=ns, minlength=len(kc))
+    assert np.allclose(np.bincount(pr.post_idx, weights=np.abs(pr.w0) / mb.kc_gain[pr.post_idx] / 0.275,
+                                   minlength=len(kc)), per_kc_real)
+    assert any(c["kind"] == "artificial" and "shuffled" in c["name"] for c in mb.ledger.as_list())
