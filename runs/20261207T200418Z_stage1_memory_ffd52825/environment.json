@@ -1,0 +1,10 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "time_utc": "2026-12-07T20:04:18+00:00",
+  "neurofly": "0.2.0",
+  "git_commit": "b201183d6dc327c4ba425aec17881dd075846905",
+  "git_dirty": false
+}

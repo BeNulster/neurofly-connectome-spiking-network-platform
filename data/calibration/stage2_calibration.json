@@ -1,0 +1,11 @@
+{
+  "scale_vpn_kc": 1.016378314910953,
+  "pn_gain": 0.9177844576984727,
+  "target_fraction": 0.075,
+  "achieved_visual_kc_fraction": 0.07436204146730463,
+  "achieved_olfactory_kc_fraction_pathway_b": 0.07489871472478346,
+  "readout_median_hz_a": 86.66666666666667,
+  "readout_median_hz_b": 161.66666666666669,
+  "n_images": 24,
+  "seed": 82001
+}

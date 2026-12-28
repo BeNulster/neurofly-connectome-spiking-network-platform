@@ -1,0 +1,16 @@
+[20:09:35] readout MBON05, reinforcement ('PAM08', 'PAM07')
+[20:09:39]     VPN scale 2.8284 -> visual KC fraction 0.3407, readout 270.0 Hz
+[20:09:43]     VPN scale 0.8409 -> visual KC fraction 0.0447, readout 58.3 Hz
+[20:09:46]     VPN scale 1.5422 -> visual KC fraction 0.1732, readout 163.3 Hz
+[20:09:50]     VPN scale 1.1388 -> visual KC fraction 0.0983, readout 106.7 Hz
+[20:09:55]     VPN scale 0.9786 -> visual KC fraction 0.0664, readout 85.0 Hz
+[20:10:00]     VPN scale 1.0556 -> visual KC fraction 0.0815, readout 95.0 Hz
+[20:10:05]     VPN scale 1.0164 -> visual KC fraction 0.0744, readout 86.7 Hz
+[20:10:09]     PN gain 0.4472 -> olfactory KC fraction 0.0282, readout 33.3 Hz
+[20:10:14]     PN gain 1.3375 -> olfactory KC fraction 0.1107, readout 218.3 Hz
+[20:10:19]     PN gain 0.7734 -> olfactory KC fraction 0.0629, readout 123.3 Hz
+[20:10:23]     PN gain 1.0171 -> olfactory KC fraction 0.0843, readout 180.0 Hz
+[20:10:27]     PN gain 0.8869 -> olfactory KC fraction 0.0714, readout 156.7 Hz
+[20:10:30]     PN gain 0.9497 -> olfactory KC fraction 0.0785, readout 170.0 Hz
+[20:10:33]     PN gain 0.9178 -> olfactory KC fraction 0.0749, readout 161.7 Hz
+[20:10:41] {"scale_vpn_kc": 1.016378314910953, "pn_gain": 0.9177844576984727, "target_fraction": 0.075, "achieved_visual_kc_fraction": 0.07436204146730463, "achieved_olfactory_kc_fraction_pathway_b": 0.07489871472478346, "readout_median_hz_a": 86.66666666666667, "readout_median_hz_b": 161.66666666666669, "n_images": 24, "seed": 82001}

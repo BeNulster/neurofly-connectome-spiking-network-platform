@@ -1,0 +1,16 @@
+[20:04:44] activity demo
+[20:04:45] E1 associative conditioning
+[20:05:41] E1 pre-test: CS+ 35.3, CS- 42.3 spikes
+[20:10:04] E1 post-test: CS+ 33.7, CS- 42.6 spikes
+[20:10:04] E1 H1 supported: False
+[20:10:04] E2 discrimination / APL
+[20:14:27] E2 done: KC fraction intact 0.071, blocked 0.261
+[20:14:27] E2 H2 supported: False
+[20:14:27] E2b generalisation
+[20:15:36] E2b done
+[20:15:36] E3 familiarity
+[20:19:03] E3 done (recovery tau None)
+[20:19:03] E3 H3 supported: True
+[20:19:03] E3b retention
+[20:21:15] E3 done (recovery tau 60000.0)
+[20:21:15] wall-clock: E1 319s, E2 262s, E2b 69s, E3 206s, E3b 132s

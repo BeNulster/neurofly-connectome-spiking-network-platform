@@ -1,0 +1,106 @@
+{
+  "R2_chunks": [
+    {
+      "similarities": [
+        0.3
+      ],
+      "apl": [
+        "intact",
+        "blocked"
+      ],
+      "n_replicates": 64,
+      "n_train": 3,
+      "test_reps": 2,
+      "odor_ms": 500.0,
+      "us_onset_ms": 200.0,
+      "test_ms": 300.0,
+      "dan_rate_hz": 30.0,
+      "dan_types": [
+        "PPL101"
+      ],
+      "readout": [
+        "MBON11"
+      ],
+      "seed": 52001,
+      "reciprocal": true,
+      "mb_overrides": []
+    },
+    {
+      "similarities": [
+        0.6
+      ],
+      "apl": [
+        "intact",
+        "blocked"
+      ],
+      "n_replicates": 64,
+      "n_train": 3,
+      "test_reps": 2,
+      "odor_ms": 500.0,
+      "us_onset_ms": 200.0,
+      "test_ms": 300.0,
+      "dan_rate_hz": 30.0,
+      "dan_types": [
+        "PPL101"
+      ],
+      "readout": [
+        "MBON11"
+      ],
+      "seed": 52002,
+      "reciprocal": true,
+      "mb_overrides": []
+    },
+    {
+      "similarities": [
+        0.8
+      ],
+      "apl": [
+        "intact",
+        "blocked"
+      ],
+      "n_replicates": 64,
+      "n_train": 3,
+      "test_reps": 2,
+      "odor_ms": 500.0,
+      "us_onset_ms": 200.0,
+      "test_ms": 300.0,
+      "dan_rate_hz": 30.0,
+      "dan_types": [
+        "PPL101"
+      ],
+      "readout": [
+        "MBON11"
+      ],
+      "seed": 52003,
+      "reciprocal": true,
+      "mb_overrides": []
+    },
+    {
+      "similarities": [
+        0.9
+      ],
+      "apl": [
+        "intact",
+        "blocked"
+      ],
+      "n_replicates": 64,
+      "n_train": 3,
+      "test_reps": 2,
+      "odor_ms": 500.0,
+      "us_onset_ms": 200.0,
+      "test_ms": 300.0,
+      "dan_rate_hz": 30.0,
+      "dan_types": [
+        "PPL101"
+      ],
+      "readout": [
+        "MBON11"
+      ],
+      "seed": 52004,
+      "reciprocal": true,
+      "mb_overrides": []
+    }
+  ],
+  "n_perm": 20000,
+  "prereg": "docs/PREREG_phase2.md"
+}

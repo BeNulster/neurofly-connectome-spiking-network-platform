@@ -1,0 +1,4 @@
+[20:04:19] R1: E1 protocol, conditions ('paired', 'backward'), n = 32, seed 41017
+[20:05:04] E1 pre-test: CS+ 41.9, CS- 41.6 spikes
+[20:08:37] E1 post-test: CS+ 36.2, CS- 40.6 spikes
+[20:08:37] R1 backward MI -0.1037, p 0.0001, d_z -0.759 -> PASS; wall-clock 257 s

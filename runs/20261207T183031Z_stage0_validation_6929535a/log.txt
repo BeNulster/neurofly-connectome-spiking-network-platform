@@ -1,0 +1,10 @@
+[18:30:31] V1 f-I: max |error| 2.314 Hz
+[18:30:31] V2 PSP: max |error| 9.24e-14 mV
+[18:30:32] V3 Brian2 shiu2024: 428/428 spikes identical, max |dv| 4.76e-13 mV
+[18:30:33] V3 Brian2 physiological: 503/503 spikes identical, max |dv| 4.83e-13 mV
+[18:30:35] V3 AdEx identical: True; STDP max |dw| 7.99e-15 mV
+[18:30:42] V4 STDP window max err 1.11e-16; V5 DA window max err 2.61e-16
+[18:30:53] V6 batch 1: 0.77 replicate-seconds per wall second
+[18:30:53] V6 batch 8: 2.53 replicate-seconds per wall second
+[18:30:53] V6 batch 32: 2.35 replicate-seconds per wall second
+[18:30:53] V6 batch 64: 2.15 replicate-seconds per wall second

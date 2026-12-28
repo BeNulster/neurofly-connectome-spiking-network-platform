@@ -1,0 +1,88 @@
+{
+  "V1_fi_curve": {
+    "max_abs_error_hz": 2.3141371729763307,
+    "max_rel_error_suprathreshold": 0.015256116356837273,
+    "n_drives": 69
+  },
+  "V2_psp": {
+    "max_abs_error_mV": 9.237055564881302e-14,
+    "peak_mV": 0.4724662194000331
+  },
+  "V3_brian2": {
+    "shiu2024": {
+      "n_a": 428,
+      "n_b": 428,
+      "n_common": 428,
+      "jaccard": 1.0,
+      "identical": true,
+      "max_abs_v_diff_mV": 4.760636329592671e-13
+    },
+    "physiological": {
+      "n_a": 503,
+      "n_b": 503,
+      "n_common": 503,
+      "jaccard": 1.0,
+      "identical": true,
+      "max_abs_v_diff_mV": 4.831690603168681e-13
+    },
+    "adex_euler": {
+      "n_a": 28,
+      "n_b": 28,
+      "n_common": 28,
+      "jaccard": 1.0,
+      "identical": true
+    },
+    "stdp_weights": {
+      "max_abs_weight_diff_mV": 7.993605777301127e-15,
+      "post_spikes_identical": true,
+      "mean_abs_weight_change_mV": 0.1452361692500892
+    },
+    "network": {
+      "n": 80,
+      "n_inputs": 40,
+      "n_input_synapses": 815,
+      "n_recurrent_synapses": 654,
+      "duration_ms": 1000.0
+    }
+  },
+  "V4_stdp_window": {
+    "max_abs_error": 1.1102230246251565e-16
+  },
+  "V5_dopamine_window": {
+    "max_abs_error": 2.6107588313450947e-16
+  },
+  "V6_performance": [
+    {
+      "batch": 1,
+      "neurons_per_replicate": 2972,
+      "connections_per_replicate": 47959,
+      "em_synapses_per_replicate": 372228,
+      "wall_s_per_sim_s": 1.1023173300003464,
+      "replicate_sim_s_per_wall_s": 0.9071797864229222
+    },
+    {
+      "batch": 8,
+      "neurons_per_replicate": 2972,
+      "connections_per_replicate": 47959,
+      "em_synapses_per_replicate": 372228,
+      "wall_s_per_sim_s": 4.810918000000015,
+      "replicate_sim_s_per_wall_s": 1.66288429775772
+    },
+    {
+      "batch": 32,
+      "neurons_per_replicate": 2972,
+      "connections_per_replicate": 47959,
+      "em_synapses_per_replicate": 372228,
+      "wall_s_per_sim_s": 17.64699520000022,
+      "replicate_sim_s_per_wall_s": 1.8133398710279927
+    },
+    {
+      "batch": 64,
+      "neurons_per_replicate": 2972,
+      "connections_per_replicate": 47959,
+      "em_synapses_per_replicate": 372228,
+      "wall_s_per_sim_s": 34.725045284999965,
+      "replicate_sim_s_per_wall_s": 1.8430501522670677
+    }
+  ]
+}

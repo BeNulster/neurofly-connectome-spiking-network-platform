@@ -1,0 +1,226 @@
+{
+  "side": "right",
+  "counts": {
+    "PN": 168,
+    "VPN": 140,
+    "KC": 2597,
+    "APL": 1,
+    "DPM": 1,
+    "MBON": 56,
+    "DAN": 165
+  },
+  "n_edges": 242897,
+  "n_synapses": 710434,
+  "pn_inputs_per_kc": {
+    "mean": 5.298421255294571,
+    "sd": 2.299236451871089,
+    "median": 5.0,
+    "fraction_without_pn_input": 0.05429341547939931
+  },
+  "kc_input_fraction_by_presynaptic_class": {
+    "Kenyon_Cell": 0.4059,
+    "ALPN": 0.3456,
+    "MBIN": 0.1136,
+    "DAN": 0.0657,
+    "unannotated": 0.0523,
+    "MBON": 0.0114,
+    "LHCENT": 0.0051,
+    "bilateral": 0.0003
+  },
+  "kc_predicted_top_nt": {
+    "dopamine": 2597
+  },
+  "kc_known_nt": {
+    "acetylcholine; sNPF; acetylcholine, sNPF": 2070,
+    "acetylcholine; acetylcholine": 527
+  },
+  "kc_types": {
+    "KCg-m": 1120,
+    "KCab": 799,
+    "KCapbp-m": 174,
+    "KCapbp-ap2": 160,
+    "KCg-d": 148,
+    "KCapbp-ap1": 132,
+    "KCab-p": 61,
+    "KCa'b'-ap1": 1,
+    "KCg-s1": 1,
+    "KCg-s2": 1
+  },
+  "mbon_dan_compartments_from_dan_to_mbon_synapses": {
+    "MBON01": {
+      "top_dan_type": "PAM01",
+      "fraction": 0.785,
+      "total_dan_synapses": 149
+    },
+    "MBON02": {
+      "top_dan_type": "PAM04",
+      "fraction": 0.884,
+      "total_dan_synapses": 199
+    },
+    "MBON03": {
+      "top_dan_type": "PAM06",
+      "fraction": 0.747,
+      "total_dan_synapses": 858
+    },
+    "MBON04": {
+      "top_dan_type": "PAM05",
+      "fraction": 0.396,
+      "total_dan_synapses": 399
+    },
+    "MBON05": {
+      "top_dan_type": "PAM08",
+      "fraction": 0.574,
+      "total_dan_synapses": 545
+    },
+    "MBON06": {
+      "top_dan_type": "PAM10",
+      "fraction": 0.725,
+      "total_dan_synapses": 149
+    },
+    "MBON07": {
+      "top_dan_type": "PAM11",
+      "fraction": 0.956,
+      "total_dan_synapses": 455
+    },
+    "MBON09": {
+      "top_dan_type": "PAM12",
+      "fraction": 0.543,
+      "total_dan_synapses": 429
+    },
+    "MBON10": {
+      "top_dan_type": "PAM05",
+      "fraction": 0.387,
+      "total_dan_synapses": 62
+    },
+    "MBON11": {
+      "top_dan_type": "PPL101",
+      "fraction": 0.89,
+      "total_dan_synapses": 490
+    },
+    "MBON12": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.891,
+      "total_dan_synapses": 110
+    },
+    "MBON13": {
+      "top_dan_type": "PPL105",
+      "fraction": 0.961,
+      "total_dan_synapses": 76
+    },
+    "MBON14": {
+      "top_dan_type": "PPL106",
+      "fraction": 0.984,
+      "total_dan_synapses": 184
+    },
+    "MBON15": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.7,
+      "total_dan_synapses": 10
+    },
+    "MBON15-like": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.588,
+      "total_dan_synapses": 17
+    },
+    "MBON16": {
+      "top_dan_type": "PPL104",
+      "fraction": 1.0,
+      "total_dan_synapses": 59
+    },
+    "MBON17": {
+      "top_dan_type": "PPL104",
+      "fraction": 0.933,
+      "total_dan_synapses": 30
+    },
+    "MBON17-like": {
+      "top_dan_type": "PPL104",
+      "fraction": 0.833,
+      "total_dan_synapses": 6
+    },
+    "MBON18": {
+      "top_dan_type": "PPL105",
+      "fraction": 0.891,
+      "total_dan_synapses": 46
+    },
+    "MBON19": {
+      "top_dan_type": "PPL105",
+      "fraction": 0.875,
+      "total_dan_synapses": 8
+    },
+    "MBON20": {
+      "top_dan_type": "PPL101",
+      "fraction": 0.8,
+      "total_dan_synapses": 5
+    },
+    "MBON21": {
+      "top_dan_type": "PAM08",
+      "fraction": 0.553,
+      "total_dan_synapses": 123
+    },
+    "MBON22": {
+      "top_dan_type": "PPL202",
+      "fraction": 0.522,
+      "total_dan_synapses": 23
+    },
+    "MBON23": {
+      "top_dan_type": "PPL105",
+      "fraction": 1.0,
+      "total_dan_synapses": 12
+    },
+    "MBON24": {
+      "top_dan_type": "PAM04",
+      "fraction": 0.762,
+      "total_dan_synapses": 42
+    },
+    "MBON25,MBON34": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.3,
+      "total_dan_synapses": 10
+    },
+    "MBON26": {
+      "top_dan_type": "PAM05",
+      "fraction": 0.752,
+      "total_dan_synapses": 323
+    },
+    "MBON27": {
+      "top_dan_type": "PAM01",
+      "fraction": 0.388,
+      "total_dan_synapses": 98
+    },
+    "MBON28": {
+      "top_dan_type": "PPL104",
+      "fraction": 0.786,
+      "total_dan_synapses": 42
+    },
+    "MBON29": {
+      "top_dan_type": "PAM08",
+      "fraction": 0.784,
+      "total_dan_synapses": 88
+    },
+    "MBON30": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.458,
+      "total_dan_synapses": 48
+    },
+    "MBON31": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.923,
+      "total_dan_synapses": 91
+    },
+    "MBON32": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.877,
+      "total_dan_synapses": 57
+    },
+    "MBON33": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.432,
+      "total_dan_synapses": 37
+    },
+    "MBON35": {
+      "top_dan_type": "PPL103",
+      "fraction": 0.623,
+      "total_dan_synapses": 61
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "dt_ms": 0.1,
+  "batch": 80,
+  "seed": 2026,
+  "dtype": "float64",
+  "populations": {
+    "PN": {
+      "type": "PoissonPopulation",
+      "n": 168,
+      "params": {},
+      "meta": {}
+    },
+    "KC": {
+      "type": "LIFPopulation",
+      "n": 2597,
+      "params": {
+        "v_rest": -52.0,
+        "v_reset": -52.0,
+        "v_th": -45.0,
+        "tau_m": 20.0,
+        "t_ref": 2.2,
+        "channels": [
+          {
+            "name": "syn",
+            "tau": 5.0
+          }
+        ],
+        "reset_channels_on_spike": false,
+        "freeze_channels_when_refractory": false,
+        "drop_input_when_refractory": false
+      },
+      "meta": {}
+    },
+    "APL": {
+      "type": "GradedPopulation",
+      "n": 1,
+      "params": {
+        "v_rest": -52.0,
+        "tau_m": 20.0,
+        "v_release": -52.0,
+        "gain": 0.004869675251658631,
+        "r_max": 1.0,
+        "channels": [
+          {
+            "name": "syn",
+            "tau": 5.0
+          }
+        ]
+      },
+      "meta": {}
+    },
+    "MBON": {
+      "type": "LIFPopulation",
+      "n": 41,
+      "params": {
+        "v_rest": -52.0,
+        "v_reset": -52.0,
+        "v_th": -45.0,
+        "tau_m": 20.0,
+        "t_ref": 2.2,
+        "channels": [
+          {
+            "name": "syn",
+            "tau": 5.0
+          }
+        ],
+        "reset_channels_on_spike": false,
+        "freeze_channels_when_refractory": false,
+        "drop_input_when_refractory": false
+      },
+      "meta": {}
+    },
+    "DAN": {
+      "type": "PoissonPopulation",
+      "n": 165,
+      "params": {},
+      "meta": {}
+    }
+  },
+  "projections": [
+    {
+      "name": "PN->KC",
+      "pre": "PN",
+      "post": "KC",
+      "n_syn": 13760,
+      "delay_ms": 1.8,
+      "channel": "syn",
+      "plastic": false,
+      "weight_mean": 3.28233856557318,
+      "weight_sum": 45164.97866228696,
+      "meta": {
+        "n_synapses_total": 149906,
+        "scale": 1.0
+      }
+    },
+    {
+      "name": "KC->APL",
+      "pre": "KC",
+      "post": "APL",
+      "n_syn": 2597,
+      "delay_ms": 1.8,
+      "channel": "syn",
+      "plastic": false,
+      "weight_mean": 5.957980361956103,
+      "weight_sum": 15472.875,
+      "meta": {
+        "n_synapses_total": 56265,
+        "scale": 1.0
+      }
+    },
+    {
+      "name": "APL->KC",
+      "pre": "APL",
+      "post": "KC",
+      "n_syn": 2597,
+      "delay_ms": 1.8,
+      "channel": "syn",
+      "plastic": false,
+      "weight_mean": -4.780361956103196,
+      "weight_sum": -12414.6,
+      "meta": {
+        "n_synapses_total": 45144,
+        "scale": 1.0
+      }
+    },
+    {
+      "name": "KC->MBON",
+      "pre": "KC",
+      "post": "MBON",
+      "n_syn": 29005,
+      "delay_ms": 1.8,
+      "channel": "syn",
+      "plastic": true,
+      "weight_mean": 7.0748998002687395,
+      "weight_sum": 205207.46870679478,
+      "meta": {
+        "n_synapses_total": 120913,
+        "scale": 6.171453665988086
+      }
+    }
+  ],
+  "modulators": [
+    {
+      "name": "dopamine",
+      "source": "DAN",
+      "n_compartments": 41,
+      "tau_ms": 300.0,
+      "compartments": [
+        "MBON01",
+        "MBON02",
+        "MBON02",
+        "MBON03",
+        "MBON04",
+        "MBON05",
+        "MBON06",
+        "MBON07",
+        "MBON07",
+        "MBON09",
+        "MBON09",
+        "MBON09",
+        "MBON09",
+        "MBON10",
+        "MBON10",
+        "MBON11",
+        "MBON12",
+        "MBON12",
+        "MBON13",
+        "MBON14",
+        "MBON14",
+        "MBON15-like",
+        "MBON16",
+        "MBON17",
+        "MBON17-like",
+        "MBON18",
+        "MBON19",
+        "MBON19",
+        "MBON20",
+        "MBON21",
+        "MBON22",
+        "MBON23",
+        "MBON24",
+        "MBON26",
+        "MBON27",
+        "MBON28",
+        "MBON29",
+        "MBON30",
+        "MBON31",
+        "MBON32",
+        "MBON35"
+      ],
+      "meta": {}
+    }
+  ],
+  "rules": [
+    {
+      "w_min": 0.0,
+      "w_max_factor": 2.0,
+      "multiplicative": true,
+      "recovery_tau": null,
+      "recovery_every": 10.0,
+      "tau_pre": 300.0,
+      "A_dep": 0.02,
+      "A_pot": 0.005,
+      "rule": "dopamine_stdp",
+      "projection": "KC->MBON",
+      "modulator": "dopamine",
+      "n_modulated_synapses": 29005
+    }
+  ]
+}

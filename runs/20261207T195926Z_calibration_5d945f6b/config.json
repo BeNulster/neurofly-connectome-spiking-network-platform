@@ -1,0 +1,13 @@
+{
+  "target_kc_fraction": 0.075,
+  "target_mbon_hz": 30.0,
+  "pn_max_hz": 150.0,
+  "readout_mbons": [
+    "MBON11",
+    "MBON16",
+    "MBON17"
+  ],
+  "n_odors": 24,
+  "seed": 12345,
+  "outer_iterations": 3
+}

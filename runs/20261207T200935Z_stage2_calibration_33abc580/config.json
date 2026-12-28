@@ -1,0 +1,6 @@
+{
+  "frontend_seed": 81001,
+  "calibration_seed": 82001,
+  "target_fraction": 0.075,
+  "readout": "MBON05"
+}

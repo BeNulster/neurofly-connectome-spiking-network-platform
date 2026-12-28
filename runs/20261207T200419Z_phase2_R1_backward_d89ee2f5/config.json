@@ -1,0 +1,27 @@
+{
+  "R1": {
+    "n_replicates": 32,
+    "n_train": 3,
+    "test_reps": 2,
+    "odor_ms": 500.0,
+    "us_onset_ms": 200.0,
+    "us_ms": 300.0,
+    "gap_ms": 100.0,
+    "test_ms": 300.0,
+    "dan_rate_hz": 30.0,
+    "dan_types": [
+      "PPL101"
+    ],
+    "readout": [
+      "MBON11"
+    ],
+    "conditions": [
+      "paired",
+      "backward"
+    ],
+    "seed": 41017,
+    "reciprocal": true,
+    "mb_overrides": []
+  },
+  "prereg": "docs/PREREG_phase2.md"
+}

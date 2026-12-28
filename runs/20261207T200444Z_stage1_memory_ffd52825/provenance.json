@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Neuron identities and counts",
+    "kind": "connectome",
+    "source": "FlyWire 783 (https://github.com/philshiu/Drosophila_brain_model); annotations https://github.com/flyconnectome/flywire_annotations",
+    "note": "168 PN, 2597 KC, 1 APL, 41 MBON, 165 DAN (side right)",
+    "details": {}
+  },
+  {
+    "name": "LIF neuron model (KC, MBON)",
+    "kind": "literature",
+    "source": "Shiu2024; KakariaDeBivort2017",
+    "note": "current-based LIF; v_rest -52, v_th -45 mV, tau_m 20 ms, t_ref 2.2 ms, tau_syn 5 ms",
+    "details": {
+      "params": {
+        "v_rest": -52.0,
+        "v_reset": -52.0,
+        "v_th": -45.0,
+        "tau_m": 20.0,
+        "tau_syn": 5.0,
+        "t_ref": 2.2,
+        "delay": 1.8,
+        "w_syn": 0.275
+      }
+    }
+  },
+  {
+    "name": "APL as non-spiking graded neuron",
+    "kind": "measured",
+    "source": "Amin2020; Papadopoulou2011",
+    "note": "release gain 0.004869675251658631/ms/mV, r_max 1.0/ms (gain: calibrated/assumed)",
+    "details": {}
+  },
+  {
+    "name": "PN->KC connectivity",
+    "kind": "connectome",
+    "source": "FlyWire 783 (https://github.com/philshiu/Drosophila_brain_model); annotations https://github.com/flyconnectome/flywire_annotations",
+    "note": "13760 connections, 149906 synapses",
+    "details": {}
+  },
+  {
+    "name": "PN->KC weight",
+    "kind": "literature",
+    "source": "Shiu2024 (w_syn)",
+    "note": "w = n_syn x 0.275 mV x 1",
+    "details": {}
+  },
+  {
+    "name": "KC-class-specific PN->KC gain",
+    "kind": "calibrated",
+    "source": "assumption: comparable response sparseness across KC classes",
+    "note": "KCapbp: x2.378, KCa'b': x2.378; connectome PN->KC synapse counts alone leave these KCs nearly silent under homogeneous LIF parameters",
+    "details": {}
+  },
+  {
+    "name": "KC->APL connectivity",
+    "kind": "connectome",
+    "source": "FlyWire 783 (https://github.com/philshiu/Drosophila_brain_model); annotations https://github.com/flyconnectome/flywire_annotations",
+    "note": "2597 connections, 56265 synapses",
+    "details": {}
+  },
+  {
+    "name": "KC->APL weight",
+    "kind": "literature",
+    "source": "Shiu2024 (w_syn)",
+    "note": "w = n_syn x 0.275 mV x 1; KCs are cholinergic (Barnstedt2016)",
+    "details": {}
+  },
+  {
+    "name": "APL->KC connectivity",
+    "kind": "connectome",
+    "source": "FlyWire 783 (https://github.com/philshiu/Drosophila_brain_model); annotations https://github.com/flyconnectome/flywire_annotations",
+    "note": "2597 connections, 45144 synapses",
+    "details": {}
+  },
+  {
+    "name": "APL->KC weight",
+    "kind": "literature",
+    "source": "Shiu2024 (w_syn)",
+    "note": "w = n_syn x 0.275 mV x 1; APL is GABAergic; graded transmission",
+    "details": {}
+  },
+  {
+    "name": "KC->MBON connectivity",
+    "kind": "connectome",
+    "source": "FlyWire 783 (https://github.com/philshiu/Drosophila_brain_model); annotations https://github.com/flyconnectome/flywire_annotations",
+    "note": "29005 connections, 120913 synapses",
+    "details": {}
+  },
+  {
+    "name": "KC->MBON weight",
+    "kind": "calibrated",
+    "source": "Shiu2024 (w_syn); scale calibrated",
+    "note": "w = n_syn x 0.275 mV x 6.17145; KCs are cholinergic (Barnstedt2016)",
+    "details": {}
+  },
+  {
+    "name": "KC->KC axo-axonal synapses",
+    "kind": "assumption",
+    "source": "Li2020",
+    "note": "excluded (functional sign not established)",
+    "details": {}
+  },
+  {
+    "name": "Other inputs to KCs/MBONs (VPN, MBON->MBON, DAN->KC ionotropic, ...)",
+    "kind": "assumption",
+    "source": "",
+    "note": "not modelled in this circuit",
+    "details": {}
+  },
+  {
+    "name": "Dopamine compartments",
+    "kind": "connectome",
+    "source": "FlyWire 783 (https://github.com/philshiu/Drosophila_brain_model); annotations https://github.com/flyconnectome/flywire_annotations",
+    "note": "each MBON's compartment receives dopamine from DANs in proportion to DAN->MBON synapse counts",
+    "details": {}
+  },
+  {
+    "name": "KC->MBON dopamine-timing plasticity (sign/order)",
+    "kind": "measured",
+    "source": "Hige2015; Handler2019",
+    "note": "KC-before-dopamine depresses, dopamine-before-KC potentiates",
+    "details": {}
+  },
+  {
+    "name": "Plasticity time constants and amplitudes",
+    "kind": "assumption",
+    "source": "",
+    "note": "tau_KC 300.0 ms, tau_DA 300.0 ms, A_dep 0.02, A_pot 0.005, w_max 2.0 x w0, recovery_tau None",
+    "details": {}
+  },
+  {
+    "name": "Odor stimuli -> PN rates",
+    "kind": "artificial",
+    "source": "",
+    "note": "synthetic activation per PN type (84 types); rate = 5.0 + (150.0 - 5.0) x activation Hz",
+    "details": {}
+  },
+  {
+    "name": "Calibration",
+    "kind": "calibrated",
+    "source": "Lin2014; Honegger2011",
+    "note": "APL gain 0.00487 -> 0.075 of olfactory KCs respond (target 0.075; 0.268 with APL blocked); a'b' KC PN-input gain x2.38 (equalises class response fractions); KC->MBON scale 6.171 -> median readout MBON response 30.0 Hz (target 30.0, assumption)",
+    "details": {}
+  }
+]

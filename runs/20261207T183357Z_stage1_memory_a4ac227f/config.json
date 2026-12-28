@@ -1,0 +1,135 @@
+{
+  "E1": {
+    "n_replicates": 16,
+    "n_train": 3,
+    "test_reps": 2,
+    "odor_ms": 500.0,
+    "us_onset_ms": 200.0,
+    "us_ms": 300.0,
+    "gap_ms": 100.0,
+    "test_ms": 300.0,
+    "dan_rate_hz": 30.0,
+    "dan_types": [
+      "PPL101"
+    ],
+    "readout": [
+      "MBON11"
+    ],
+    "conditions": [
+      "paired",
+      "backward",
+      "unpaired",
+      "odor_only",
+      "no_plasticity"
+    ],
+    "seed": 2026
+  },
+  "E2": {
+    "similarities": [
+      0.3,
+      0.6,
+      0.8,
+      0.9
+    ],
+    "apl": [
+      "intact",
+      "blocked"
+    ],
+    "n_replicates": 8,
+    "n_train": 3,
+    "test_reps": 2,
+    "odor_ms": 500.0,
+    "us_onset_ms": 200.0,
+    "test_ms": 300.0,
+    "dan_rate_hz": 30.0,
+    "dan_types": [
+      "PPL101"
+    ],
+    "readout": [
+      "MBON11"
+    ],
+    "seed": 7
+  },
+  "E2b": {
+    "morph_alphas": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "apl": [
+      "intact",
+      "blocked"
+    ],
+    "n_replicates": 12,
+    "n_train": 3,
+    "odor_ms": 500.0,
+    "us_onset_ms": 200.0,
+    "test_ms": 300.0,
+    "dan_rate_hz": 30.0,
+    "dan_types": [
+      "PPL101"
+    ],
+    "readout": [
+      "MBON11"
+    ],
+    "seed": 99
+  },
+  "E3": {
+    "n_replicates": 16,
+    "n_exposures": 8,
+    "odor_ms": 500.0,
+    "da_onset_ms": 100.0,
+    "dan_rate_hz": 20.0,
+    "dan_types": [
+      "PPL104"
+    ],
+    "readout": [
+      "MBON16",
+      "MBON17"
+    ],
+    "conditions": [
+      "dopamine",
+      "no_dopamine",
+      "no_plasticity"
+    ],
+    "similar_cosine": 0.8,
+    "n_novel": 3,
+    "test_ms": 300.0,
+    "seed": 314,
+    "recovery_tau_ms": null,
+    "retention_delays_s": []
+  },
+  "E3b": {
+    "n_replicates": 16,
+    "n_exposures": 8,
+    "odor_ms": 500.0,
+    "da_onset_ms": 100.0,
+    "dan_rate_hz": 20.0,
+    "dan_types": [
+      "PPL104"
+    ],
+    "readout": [
+      "MBON16",
+      "MBON17"
+    ],
+    "conditions": [
+      "dopamine"
+    ],
+    "similar_cosine": 0.8,
+    "n_novel": 3,
+    "test_ms": 300.0,
+    "seed": 271,
+    "recovery_tau_ms": 60000.0,
+    "retention_delays_s": [
+      15.0,
+      30.0,
+      60.0,
+      120.0,
+      240.0
+    ]
+  },
+  "quick": false
+}
